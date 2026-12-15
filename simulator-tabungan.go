@@ -7,7 +7,6 @@ func main() {
 	ulangProgram := "y"
 
 	for ulangProgram == "y" || ulangProgram == "Y" {
-		// 1. Validasi pilihan mode
 		pilihanMode := 0
 		for pilihanMode != 1 && pilihanMode != 2 {
 			fmt.Println("\n=== SIMULATOR TABUNGAN & TARGET DANA ===")
@@ -21,7 +20,6 @@ func main() {
 			}
 		}
 
-		// 2. Validasi saldo awal
 		saldoAwal := -1.0
 		for saldoAwal < 0 {
 			fmt.Print("Masukkan saldo awal (>= 0): ")
@@ -32,7 +30,6 @@ func main() {
 			}
 		}
 
-		// 3. Validasi target dana
 		targetDana := 0.0
 		for targetDana <= saldoAwal {
 			fmt.Print("Masukkan target dana (harus lebih besar dari saldo awal): ")
@@ -43,7 +40,6 @@ func main() {
 			}
 		}
 
-		// 4. Validasi persentase bunga bulanan
 		bungaPersen := -1.0
 		for bungaPersen < 0 {
 			fmt.Print("Masukkan bunga per bulan dalam % (>= 0): ")
@@ -54,7 +50,6 @@ func main() {
 			}
 		}
 
-		// 5. Percabangan mode simulasi
 		if pilihanMode == 1 {
 			setoranBulanan := 0.0
 			for setoranBulanan <= 0 {
@@ -92,12 +87,10 @@ func main() {
 				}
 			}
 
-			// Estimasi sederhana kebutuhan setoran per bulan tanpa library math
 			kebutuhanSetoran := (targetDana - saldoAwal) / float64(jumlahBulan)
 			fmt.Printf("Estimasi kebutuhan setoran per bulan (dasar): %.2f\n", kebutuhanSetoran)
 		}
 
-		// 6. Validasi ulang program
 		jawabUlang := ""
 		for jawabUlang != "y" && jawabUlang != "Y" && jawabUlang != "n" && jawabUlang != "N" {
 			fmt.Print("Apakah ingin melakukan simulasi lagi? (y/n): ")
